@@ -25,15 +25,18 @@ DEPENDS = "gcc-arm-none-eabi-6-2017q2-native cmake-native"
 #  - LimeSuiteNG     : LimeSDR-Micro (lms7002m) sources; the CMakeLists hardcodes
 #                      SET(LIMESUITENG ${ProjDirPath}/../../../LimeSuiteNG), which
 #                      resolves to ${UNPACKDIR}/LimeSuiteNG.
+#                      The LimeSDR-Micro work was merged into 'develop'
+#                      (LimeSuiteNG PR #425) and its feature branch removed.
 SRC_URI = " \
     git://github.com/nxp-qoriq/la93xx_freertos.git;protocol=https;branch=main;name=freertos \
     git://github.com/nxp-qoriq/la93xx_host_sw.git;protocol=https;branch=main;name=hostsw;destsuffix=hostsw \
-    git://github.com/myriadrf/LimeSuiteNG.git;protocol=https;branch=limesdr-micro;name=lime;destsuffix=LimeSuiteNG \
+    git://github.com/myriadrf/LimeSuiteNG.git;protocol=https;branch=develop;name=lime;destsuffix=LimeSuiteNG \
 "
 
 SRCREV_freertos = "${AUTOREV}"
 SRCREV_hostsw = "${AUTOREV}"
-SRCREV_lime = "${AUTOREV}"
+# Pinned to the PR #425 merge commit; later commits do not build correctly.
+SRCREV_lime = "cd8ccd33348be6e383c13723c74c9a903b521b50"
 SRCREV_FORMAT = "freertos_hostsw_lime"
 
 COMPATIBLE_MACHINE = "(imx95-navq.*)"
