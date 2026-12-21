@@ -19,7 +19,7 @@ PV = "1.0"
 INHIBIT_DEFAULT_DEPS = "1"
 DEPENDS = "gcc-arm-none-eabi-6-2017q2-native cmake-native"
 
-# Three sources (AUTOREV, matching the la93xx-host-sw recipe convention):
+# Three sources (all pinned to fixed SRCREVs, see below):
 #  - la93xx_freertos : the firmware sources (primary -> ${S}).
 #  - la93xx_host_sw  : provides uapi/ headers (LA9310_HOST_SW_UAPI).
 #  - LimeSuiteNG     : LimeSDR-Micro (lms7002m) sources; the CMakeLists hardcodes
@@ -33,9 +33,10 @@ SRC_URI = " \
     git://github.com/myriadrf/LimeSuiteNG.git;protocol=https;branch=develop;name=lime;destsuffix=LimeSuiteNG \
 "
 
-SRCREV_freertos = "${AUTOREV}"
-SRCREV_hostsw = "${AUTOREV}"
-# Pinned to the PR #425 merge commit; later commits do not build correctly.
+# Pinned SRCREV_lime to the PR #425 merge commit; later commits do not build correctly.
+# SRCREV_freertos and SRCREV_hostsw are also pinned to keep compatibility with SRCREV_lime.
+SRCREV_freertos = "c914cfeb40793fb2b5631a8eb0ed60afdbd8bd75"
+SRCREV_hostsw = "ad9f1db83852d3f6b5abcf4362216e901a4b6c74"
 SRCREV_lime = "cd8ccd33348be6e383c13723c74c9a903b521b50"
 SRCREV_FORMAT = "freertos_hostsw_lime"
 
